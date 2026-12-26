@@ -12,6 +12,7 @@ mkdir -p ~/.config/fish/conf.d ~/.config/git
 ln -s ~/main/dotfiles/config.fish ~/.config/fish/config.fish
 ln -s ~/main/dotfiles/aliases.fish ~/.config/fish/conf.d/aliases.fish
 ln -s ~/main/dotfiles/gitconfig ~/.config/git/config
+ln -s ~/main/dotfiles/gitignore ~/.config/git/ignore
 fish
 ```
 
@@ -90,6 +91,16 @@ Repositories can override individual attributes with rules such as
 To check a path inside a project, run `git check-attr text eol -- path/to/file`.
 Commit project-specific rules in that project's own `.gitattributes` so they
 apply to collaborators and CI.
+
+### Global ignore rules
+
+Git reads [gitignore](gitignore) through `~/.config/git/ignore` in every
+repository. The separate [.gitignore](.gitignore) applies only to this repo.
+
+The global file is a local copy of the [Toptal template](https://www.toptal.com/developers/gitignore/api/linux,windows,macos,visualstudiocode,jetbrains+all)
+with the changes listed at the top. Review those changes before refreshing
+the template. To find the rule behind a missing file, run
+`git check-ignore -v -- path/to/file`.
 
 ## License
 
