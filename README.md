@@ -95,7 +95,10 @@ apply to collaborators and CI.
 ### Global ignore rules
 
 Git reads [gitignore](gitignore) through `~/.config/git/ignore` in every
-repository. The separate [.gitignore](.gitignore) applies only to this repo.
+repository. This repo's [.gitignore](.gitignore) also covers Linux, macOS
+and Windows metadata before you link the global file. It excludes entire
+`.idea/` and `.vscode/` directories and local settings such as `.env`,
+`local.fish` and `gitconfig.local`. You can still commit `.env.example`.
 
 The global file is a local copy of the [Toptal template](https://www.toptal.com/developers/gitignore/api/linux,windows,macos,visualstudiocode,jetbrains+all)
 with the changes listed at the top. Review those changes before refreshing
