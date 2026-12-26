@@ -43,10 +43,11 @@ take effect in a fresh Fish session.
 - [aliases.fish](aliases.fish) contains personal shortcuts including the
   colorls aliases `l`, `ll`, `lt`, `lg` and `llg`. Install the Ruby gem and an
   icon font for those. Personal mappings take priority.
-- [git.fish](git.fish) and [docker.fish](docker.fish) are local Fish ports of
-  Oh My Zsh shortcuts and the jjangga0214 fork of zsh-docker-aliases. They
-  don't load Zsh or follow upstream changes. Keep personal overrides in
-  [aliases.fish](aliases.fish).
+- [git.fish](git.fish) and [docker.fish](docker.fish) port shortcuts from
+  [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) and
+  [zsh-docker-aliases](https://github.com/jjangga0214/zsh-docker-aliases)
+  to Fish. They don't load Zsh or follow upstream changes. Keep personal
+  overrides in [aliases.fish](aliases.fish).
 
 Type a shortcut and press Space to inspect the expansion. `gl` shows the
 graph log and `g_` starts a commit message. `th` uses macOS trash and stops
@@ -87,3 +88,7 @@ Repositories can override individual attributes with rules such as
 To check a path inside a project, run `git check-attr text eol -- path/to/file`.
 Commit project-specific rules in that project's own `.gitattributes` so they
 apply to collaborators and CI.
+
+## License
+
+[MIT](LICENSE)
