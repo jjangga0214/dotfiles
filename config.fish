@@ -1,5 +1,6 @@
 # macOS reorders PATH at login. Preserve inherited tool order in subshells.
-set -l tools ~/.opencode/bin ~/.bun/bin ~/.cargo/bin ~/.krew/bin ~/.docker/bin \
+set -l tools ~/.opencode/bin ~/.bun/bin ~/.docker/bin ~/.cargo/bin \
+    /opt/homebrew/opt/ruby/bin /opt/homebrew/opt/curl/bin \
     /opt/homebrew/bin /opt/homebrew/sbin
 set -l first ~/.local/bin
 test -n "$VIRTUAL_ENV"; and set -p first "$VIRTUAL_ENV/bin"
