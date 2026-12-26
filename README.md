@@ -1,0 +1,65 @@
+# dotfiles
+
+Fish on Apple silicon. No shell framework or plugin manager.
+
+## Link on a new Mac
+
+Install Fish and keep this repo at `~/main/dotfiles`. Compare existing files
+before linking. The commands below won't overwrite regular files.
+
+```sh
+mkdir -p ~/.config/fish/conf.d ~/.config/git
+ln -s ~/main/dotfiles/config.fish ~/.config/fish/config.fish
+ln -s ~/main/dotfiles/aliases.fish ~/.config/fish/conf.d/aliases.fish
+ln -s ~/main/dotfiles/gitconfig ~/.config/git/config
+fish
+```
+
+Edit files here or through their links. Run `exec fish` for a fresh session.
+Run `git diff` in this checkout to review edits.
+
+## Fish
+
+- [config.fish](config.fish) sets up paths, finds colorls without starting Ruby
+  and enables manual Node switching when fnm is installed. The prompt shows
+  the current path and branch without checking for uncommitted changes.
+- [aliases.fish](aliases.fish) contains personal shortcuts including the
+  colorls aliases `l`, `ll`, `lt`, `lg` and `llg`. Install the Ruby gem and an
+  icon font for those. Personal mappings take priority.
+- [git.fish](git.fish) and [docker.fish](docker.fish) are local Fish ports of
+  Oh My Zsh shortcuts and the jjangga0214 fork of zsh-docker-aliases. They
+  don't load Zsh or follow upstream changes. Keep personal overrides in
+  [aliases.fish](aliases.fish).
+
+Type a shortcut and press Space to inspect the expansion. `gl` shows the
+graph log and `g_` starts a commit message. `th` uses macOS trash and stops
+at the first error.
+`dkCls` lists containers, `dkVls` lists volumes and `dkcls` lists Compose
+services. Case matters. Legacy `dkm` commands require Docker Machine.
+
+Use `abbr --show` for abbreviations and `alias` for aliases. Abbreviations
+expand in interactive input. Use the full commands in scripts. Git and Docker
+completions load on demand, as do vendor completions for GitHub CLI and Bun
+when installed through Homebrew.
+
+Use `fnm use` for a project with a version file or `fnm exec --using=24 npm test`
+for a single command with an installed Node version. Changing directories
+doesn't switch versions.
+
+`p` expands to `python` on the current PATH. For a uv project, use
+`uv run python` to select its interpreter and virtual environment.
+
+Keep machine-specific settings in `~/.config/fish/conf.d/local.fish`.
+Fish history, universal variables and private values stay outside this repo.
+
+## Git
+
+[gitconfig](gitconfig) sets the initial branch to `main` and uses this repo's
+[.gitattributes](.gitattributes) as the global LF default. A repository can
+override individual attributes, e.g. `*.cmd text eol=crlf` or `*.dat -text`.
+Keep identity and Git LFS settings in `~/.gitconfig`. Git reads that file
+after `~/.config/git/config`.
+
+To check a path inside a project, run `git check-attr text eol -- path/to/file`.
+Commit project-specific rules in that project's own `.gitattributes` so they
+apply to collaborators and CI.
