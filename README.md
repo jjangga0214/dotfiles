@@ -18,6 +18,23 @@ fish
 Edit files here or through their links. Run `exec fish` for a fresh session.
 Run `git diff` in this checkout to review edits.
 
+## Shortcut reminders
+
+For the full setup, use the [Fish 4 fork](https://github.com/jjangga0214/fish-abbreviation-tips).
+Reuse the checkout if it already exists. Link the loader once after linking
+the base files above. No plugin manager or copies are needed.
+
+```sh
+git clone https://github.com/jjangga0214/fish-abbreviation-tips.git ~/main/fish-abbreviation-tips
+ln -s ~/main/dotfiles/abbreviation-tips.fish ~/.config/fish/conf.d/abbreviation-tips.fish
+fish
+```
+
+In a Git repository, type `git status` to see a `gst` reminder. Type `gst`
+and press Enter to run it without a second reminder. The loader only runs
+in interactive sessions and skips a missing checkout. Edits in the fork
+take effect in a fresh Fish session.
+
 ## Fish
 
 - [config.fish](config.fish) sets up paths, finds colorls without starting Ruby
