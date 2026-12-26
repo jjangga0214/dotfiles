@@ -1,19 +1,25 @@
-# macOS can move system paths ahead of user tools at login.
-fish_add_path --path ~/.bun/bin ~/.cargo/bin ~/.krew/bin \
+# macOS reorders PATH at login. Preserve inherited tool order in subshells.
+set -l tools ~/.opencode/bin ~/.bun/bin ~/.cargo/bin ~/.krew/bin ~/.docker/bin \
     /opt/homebrew/bin /opt/homebrew/sbin
-fish_add_path --path --move ~/.local/bin
-if test -n "$VIRTUAL_ENV"
-    fish_add_path --path --move "$VIRTUAL_ENV/bin"
+set -l first ~/.local/bin
+test -n "$VIRTUAL_ENV"; and set -p first "$VIRTUAL_ENV/bin"
+if status is-login
+    fish_add_path --path --move $first $tools
+else
+    fish_add_path --path $tools
+    fish_add_path --path --move $first
 end
+
+# Fallbacks for non-interactive Node, Docker Desktop and Android SDK tools.
 fish_add_path --path --append ~/.local/share/fnm/aliases/default/bin /usr/local/bin \
-    ~/Library/Android/sdk/platform-tools ~/Library/Application\ Support/JetBrains/Toolbox/scripts
+    ~/Library/Android/sdk/platform-tools
 
 status is-interactive; or return
 set -q EDITOR; or set -gx EDITOR vim
 
 # Fish sorts globs by version. Find colorls without starting Ruby or gem.
 if not command -q colorls
-    set -l bins /opt/homebrew/lib/ruby/gems/*/bin/colorls
+    set -l bins /opt/homebrew/lib/ruby/gems/*/bin/colorls ~/.local/share/gem/ruby/*/bin/colorls
     if set -q bins[1]
         fish_add_path --path --append (path dirname $bins[-1])
     end

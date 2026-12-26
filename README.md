@@ -49,6 +49,11 @@ doesn't switch versions.
 `p` expands to `python` on the current PATH. For a uv project, use
 `uv run python` to select its interpreter and virtual environment.
 
+At login Fish puts an active Python environment first, then `~/.local/bin`,
+user tools and Homebrew. Subshells keep the relative order of inherited
+tool directories. Missing directories are skipped. The Android SDK's
+`platform-tools` is a fallback for commands such as `adb` and `fastboot`.
+
 Keep machine-specific settings in `~/.config/fish/conf.d/local.fish`.
 Fish history, universal variables and private values stay outside this repo.
 
