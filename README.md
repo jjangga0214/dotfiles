@@ -76,12 +76,14 @@ Fish history, universal variables and private values stay outside this repo.
 
 ## Git
 
-[gitconfig](gitconfig) sets the initial branch to `main` and uses this repo's
-[.gitattributes](.gitattributes) as the global LF default. A repository can
-override individual attributes, e.g. `*.cmd text eol=crlf` or `*.dat -text`.
-Keep identity and Git LFS settings in `~/.gitconfig`. Git reads that file
-after `~/.config/git/config`.
+[gitconfig](gitconfig) sets my public commit name and email, the initial
+branch (`main`) and the global LF default via [.gitattributes](.gitattributes).
+If you reuse these files, change the `[user]` section before linking them.
+Git reads `~/.gitconfig` after `~/.config/git/config`, so machine-specific
+settings there take precedence. Keep Git LFS filters in `~/.gitconfig`.
 
+Repositories can override individual attributes with rules such as
+`*.cmd text eol=crlf` or `*.dat -text`.
 To check a path inside a project, run `git check-attr text eol -- path/to/file`.
 Commit project-specific rules in that project's own `.gitattributes` so they
 apply to collaborators and CI.
