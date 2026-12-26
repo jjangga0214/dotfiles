@@ -49,9 +49,11 @@ take effect in a fresh Fish session.
   to Fish. They don't load Zsh or follow upstream changes. Keep personal
   overrides in [aliases.fish](aliases.fish).
 
-Type a shortcut and press Space to inspect the expansion. `gl` shows the
-graph log and `g_` starts a commit message. `th` uses macOS trash and stops
-at the first error.
+Type a shortcut and press Space to inspect the expansion. Use `md a/b` to
+create nested directories, `t a/b/file` to run `touch` and `e` to exit Fish.
+`th` uses macOS trash and stops at the first error.
+
+`gl` shows the graph log and `g_` starts a commit message.
 `dkCls` lists containers, `dkVls` lists volumes and `dkcls` lists Compose
 services. Case matters. Legacy `dkm` commands require Docker Machine.
 

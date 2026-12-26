@@ -19,6 +19,8 @@ abbr -a g_  git commit -m
 # Local tools
 alias pathpp 'printf "%s\\n" $PATH'
 abbr -a t    touch
+abbr -a md   mkdir -p
+abbr -a e    exit
 # Use macOS trash even when a Homebrew command shares its name.
 abbr -a th   /usr/bin/trash -s
 abbr -a n    node
